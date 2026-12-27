@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lidarr_settings_title">Lidarr</string>
+    <string name="lidarr_enabled_title">Request music through Lidarr</string>
+    <string name="lidarr_enabled_summary">Search also shows music your server does not have yet, which you can ask Lidarr to download</string>
+    <string name="lidarr_url_title">Lidarr address</string>
+    <string name="lidarr_url_hint">http://192.168.1.10:8686</string>
+    <string name="lidarr_api_key_title">API key</string>
+    <string name="lidarr_api_key_hint">In Lidarr: Settings › General › Security</string>
+    <string name="lidarr_api_key_set">Set</string>
+    <string name="lidarr_api_key_not_set">Not set. In Lidarr: Settings › General › Security</string>
+    <string name="lidarr_test_title">Test connection</string>
+    <string name="lidarr_test_running">Connecting…</string>
+    <string name="lidarr_test_ok">Connected to Lidarr %1$s</string>
+    <string name="lidarr_confirm_title">Confirm before requesting</string>
+    <string name="lidarr_confirm_summary">Ask before sending a request to Lidarr. Off: tapping an album requests it right away</string>
+    <string name="search_title_lidarr">Not in your library yet</string>
+    <string name="search_subtitle_lidarr">Available through Lidarr</string>
+    <string name="lidarr_dialog_title">Not in your library yet</string>
+    <string name="lidarr_dialog_album_message">“%1$s” by %2$s is not on your server. Ask Lidarr to download it?</string>
+    <string name="lidarr_dialog_artist_message">%1$s is not on your server. Ask Lidarr to download the discography, including future releases?</string>
+    <string name="lidarr_dialog_album">This album</string>
+    <string name="lidarr_dialog_discography">Discography</string>
+    <string name="lidarr_dialog_dont_ask">Don\'t ask again</string>
+    <string name="lidarr_requested">Lidarr is looking for “%1$s”</string>
+    <string name="lidarr_search_restarted">Lidarr already had “%1$s”: search started again</string>
+    <string name="lidarr_error_not_configured">Set the Lidarr address and API key in Settings</string>
+    <string name="lidarr_error_unreachable">Lidarr cannot be reached</string>
+    <string name="lidarr_error_unauthorized">Lidarr refused the API key</string>
+    <string name="lidarr_error_no_root_folder">Add a root folder in Lidarr first</string>
+    <string name="lidarr_error_rejected">Lidarr refused the request: %1$s</string>
+    <string name="lidarr_requested_badge">Requested</string>
+    <string name="lidarr_item_artist">Artist · whole discography</string>
+</resources>

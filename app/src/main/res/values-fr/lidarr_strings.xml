@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lidarr_settings_title">Lidarr</string>
+    <string name="lidarr_enabled_title">Demander de la musique à Lidarr</string>
+    <string name="lidarr_enabled_summary">La recherche montre aussi la musique absente de votre serveur, que vous pouvez demander à Lidarr de télécharger</string>
+    <string name="lidarr_url_title">Adresse de Lidarr</string>
+    <string name="lidarr_api_key_title">Clé d\'API</string>
+    <string name="lidarr_api_key_hint">Dans Lidarr : Settings › General › Security</string>
+    <string name="lidarr_api_key_set">Renseignée</string>
+    <string name="lidarr_api_key_not_set">Non renseignée. Dans Lidarr : Settings › General › Security</string>
+    <string name="lidarr_test_title">Tester la connexion</string>
+    <string name="lidarr_test_running">Connexion…</string>
+    <string name="lidarr_test_ok">Connecté à Lidarr %1$s</string>
+    <string name="lidarr_confirm_title">Confirmer avant de demander</string>
+    <string name="lidarr_confirm_summary">Demander confirmation avant d\'envoyer une demande à Lidarr. Désactivé : toucher un album le demande tout de suite</string>
+    <string name="search_title_lidarr">Pas encore dans votre bibliothèque</string>
+    <string name="search_subtitle_lidarr">Disponible via Lidarr</string>
+    <string name="lidarr_dialog_title">Pas encore dans votre bibliothèque</string>
+    <string name="lidarr_dialog_album_message">« %1$s » de %2$s n\'est pas sur votre serveur. Demander à Lidarr de le télécharger ?</string>
+    <string name="lidarr_dialog_artist_message">%1$s n\'est pas sur votre serveur. Demander à Lidarr de télécharger sa discographie, y compris les prochaines sorties ?</string>
+    <string name="lidarr_dialog_album">Cet album</string>
+    <string name="lidarr_dialog_discography">Discographie</string>
+    <string name="lidarr_dialog_dont_ask">Ne plus demander</string>
+    <string name="lidarr_requested">Lidarr cherche « %1$s »</string>
+    <string name="lidarr_search_restarted">Lidarr avait déjà « %1$s » : recherche relancée</string>
+    <string name="lidarr_error_not_configured">Renseignez l\'adresse et la clé de Lidarr dans les réglages</string>
+    <string name="lidarr_error_unreachable">Lidarr ne répond pas</string>
+    <string name="lidarr_error_unauthorized">Lidarr refuse la clé d\'API</string>
+    <string name="lidarr_error_no_root_folder">Ajoutez d\'abord un dossier racine dans Lidarr</string>
+    <string name="lidarr_error_rejected">Lidarr a refusé la demande : %1$s</string>
+    <string name="lidarr_requested_badge">Demandé</string>
+    <string name="lidarr_item_artist">Artiste · toute la discographie</string>
+</resources>

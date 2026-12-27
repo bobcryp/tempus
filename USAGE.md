@@ -21,6 +21,7 @@
     - [Radio Stations](#radio-stations)
     - [Downloads](#downloads)
     - [Continue listening](#continue-listening)
+    - [Requesting music from Lidarr](#requesting-music-from-lidarr)
 - [Navigation](#navigation)
     - [Bottom Navigation Bar](#bottom-navigation-bar)
 - [Playing on another device](#playing-on-another-device)
@@ -292,6 +293,22 @@ The same works without opening the app: pressing Play on a headset, in the car o
 Podcast episodes, audiobooks and music tracks longer than 10 minutes also keep their spot after you move on to something else. Tempus saves it when you pause, when you switch tracks, and every 15 seconds while playing. These tracks are listed under **Continue listening** on the Music tab of Home, newest first, each with its cover, title, album and the time it resumes at. Tap one to play it from that spot, with the rest of its album after it. The row is hidden while it is empty.
 
 The spot is also saved as a bookmark on your server, if the server supports bookmarks, so the row also shows tracks you stopped on another device with the same account, and bookmarks made by other apps. A track leaves the row when it plays through to the next one.
+
+### Requesting music from Lidarr
+
+If you run [Lidarr](https://lidarr.audio) next to your server, search can also show music your server does not have yet, and ask Lidarr to download it.
+
+1. In Lidarr, copy the API key from **Settings → General → Security**. Lidarr needs at least one root folder (**Settings → Media Management**), and your server must scan that folder.
+2. In Tempus, open **Settings → Lidarr**, turn on **Request music through Lidarr**, then enter Lidarr's address (for example `http://192.168.1.10:8686`) and the API key.
+3. Tap **Test connection**. It shows Lidarr's version when the address and key work.
+
+Search then shows a row **Not in your library yet** under the usual results. It lists artists and albums Lidarr knows about, minus those your server already has, matched by name. Covers come from Lidarr itself; Tempus talks only to Lidarr, never to MusicBrainz or another outside service.
+
+Tap an album to request it. Tempus asks first: **This album** downloads only that album, **Discography** downloads every album of the artist and keeps watching for new releases. Tap an artist to request their discography. Tick **Don't ask again** to skip the question; it comes back if you turn **Confirm before requesting** on again in the Lidarr settings. Without the question, an album tap requests the album and an artist tap requests the discography.
+
+If Lidarr already has the album or artist, Tempus turns monitoring back on and starts a new search. The music shows in your library once Lidarr has downloaded it and your server has scanned it.
+
+The API key is not included in settings backups.
 
 [Back to top](#table-of-contents)
 

@@ -38,9 +38,10 @@ object SettingsBackup {
         val max: Int? = null,
     )
 
-    // Values that only make sense on the device or server they were set on.
+    // Values that only make sense on the device or server they were set on, and secrets.
     private val DEVICE_SPECIFIC = setOf(
         "active_music_folder_id",
+        Preferences.LIDARR_API_KEY,
         "streaming_cache_storage",
         "download_storage",
     )

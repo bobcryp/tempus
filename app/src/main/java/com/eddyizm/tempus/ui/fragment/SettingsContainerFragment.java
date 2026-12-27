@@ -74,6 +74,8 @@ import com.eddyizm.tempus.util.ClickablePreferenceCategory;
 import com.eddyizm.tempus.util.DownloadUtil;
 import com.eddyizm.tempus.subsonic.models.MusicFolder;
 import com.eddyizm.tempus.util.ExternalAudioReader;
+import com.eddyizm.tempus.lidarr.LidarrMessages;
+import com.eddyizm.tempus.lidarr.LidarrRepository;
 import com.eddyizm.tempus.util.Preferences;
 import com.eddyizm.tempus.util.UIUtil;
 import com.eddyizm.tempus.viewmodel.MainViewModel;
@@ -236,6 +238,7 @@ public class SettingsContainerFragment extends PreferenceFragmentCompat {
         actionAutoDownloadLyrics();
         actionMiniPlayerHeart();
         actionLanRemote();
+        actionLidarr();
         actionShortcutsRecentPlaylists();
         actionShortcutsManage();
 
@@ -670,6 +673,38 @@ public class SettingsContainerFragment extends PreferenceFragmentCompat {
             setMusicLibrarySummary(libraryPref);
         }
     };
+
+    private void actionLidarr() {
+        EditTextPreference url = findPreference(Preferences.LIDARR_URL);
+        EditTextPreference apiKey = findPreference(Preferences.LIDARR_API_KEY);
+        Preference test = findPreference("lidarr_test");
+        if (url == null || apiKey == null || test == null) return;
+
+        url.setOnBindEditTextListener(editText -> {
+            editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+            editText.setHint(R.string.lidarr_url_hint);
+        });
+        url.setSummaryProvider(EditTextPreference.SimpleSummaryProvider.getInstance());
+
+        apiKey.setOnBindEditTextListener(editText -> {
+            editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            editText.setHint(R.string.lidarr_api_key_hint);
+        });
+        apiKey.setSummaryProvider(pref -> TextUtils.isEmpty(((EditTextPreference) pref).getText())
+                ? getString(R.string.lidarr_api_key_not_set)
+                : getString(R.string.lidarr_api_key_set));
+
+        test.setOnPreferenceClickListener(pref -> {
+            pref.setSummary(R.string.lidarr_test_running);
+            LidarrRepository.testConnection(url.getText(), apiKey.getText(), (version, error) -> {
+                if (!isAdded()) return;
+                pref.setSummary(error != null
+                        ? LidarrMessages.error(requireContext(), error)
+                        : getString(R.string.lidarr_test_ok, version));
+            });
+            return true;
+        });
+    }
 
     private void checkLanPlayback() {
         Preference lanPref = findPreference("lan_playback");

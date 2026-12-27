@@ -316,6 +316,40 @@
     </com.eddyizm.tempus.util.ClickablePreferenceCategory>
 
     <com.eddyizm.tempus.util.ClickablePreferenceCategory
+        android:key="lidarr"
+        app:title="@string/lidarr_settings_title">
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="lidarr_enabled"
+            android:summary="@string/lidarr_enabled_summary"
+            android:title="@string/lidarr_enabled_title" />
+
+        <EditTextPreference
+            android:dependency="lidarr_enabled"
+            android:key="lidarr_url"
+            android:title="@string/lidarr_url_title" />
+
+        <EditTextPreference
+            android:dependency="lidarr_enabled"
+            android:key="lidarr_api_key"
+            android:title="@string/lidarr_api_key_title" />
+
+        <Preference
+            android:dependency="lidarr_enabled"
+            android:key="lidarr_test"
+            android:title="@string/lidarr_test_title" />
+
+        <SwitchPreference
+            android:defaultValue="true"
+            android:dependency="lidarr_enabled"
+            android:key="lidarr_confirm_request"
+            android:summary="@string/lidarr_confirm_summary"
+            android:title="@string/lidarr_confirm_title" />
+
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
+
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory
         android:key="lan_playback"
         android:title="@string/lan_title"
         android:icon="@drawable/ic_navigate_next" />

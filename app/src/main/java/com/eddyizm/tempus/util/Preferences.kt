@@ -16,6 +16,10 @@ object Preferences {
     const val UPNP_ENABLED = "upnp_enabled"
     const val UPNP_OUTPUT_SWITCHER_ENABLED = "upnp_output_switcher_enabled"
     const val LAN_REMOTE_ENABLED = "lan_remote_enabled"
+    const val LIDARR_ENABLED = "lidarr_enabled"
+    const val LIDARR_URL = "lidarr_url"
+    const val LIDARR_API_KEY = "lidarr_api_key"
+    const val LIDARR_CONFIRM_REQUEST = "lidarr_confirm_request"
     const val DARK_THEME_BLACK = "dark_theme_black"
     const val COLOR_ACCENT = "color_accent"
     const val DYNAMIC_COLOR_ACCENT = "dynamic_color_accent"
@@ -1011,6 +1015,32 @@ object Preferences {
     @JvmStatic
     fun isUpnpEnabled(): Boolean {
         return App.getInstance().preferences.getBoolean(UPNP_ENABLED, false)
+    }
+
+    // Off until the user turns it on: nothing is sent to a Lidarr server without an address and key.
+    @JvmStatic
+    fun isLidarrEnabled(): Boolean {
+        return App.getInstance().preferences.getBoolean(LIDARR_ENABLED, false)
+    }
+
+    @JvmStatic
+    fun getLidarrUrl(): String? {
+        return App.getInstance().preferences.getString(LIDARR_URL, null)
+    }
+
+    @JvmStatic
+    fun getLidarrApiKey(): String? {
+        return App.getInstance().preferences.getString(LIDARR_API_KEY, null)
+    }
+
+    @JvmStatic
+    fun isLidarrConfirmRequest(): Boolean {
+        return App.getInstance().preferences.getBoolean(LIDARR_CONFIRM_REQUEST, true)
+    }
+
+    @JvmStatic
+    fun setLidarrConfirmRequest(confirm: Boolean) {
+        App.getInstance().preferences.edit { putBoolean(LIDARR_CONFIRM_REQUEST, confirm) }
     }
 
     @JvmStatic

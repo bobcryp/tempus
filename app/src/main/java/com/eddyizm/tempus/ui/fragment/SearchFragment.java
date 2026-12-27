@@ -24,6 +24,7 @@ import com.eddyizm.tempus.R;
 import com.eddyizm.tempus.databinding.FragmentSearchBinding;
 import com.eddyizm.tempus.helper.recyclerview.CustomLinearSnapHelper;
 import com.eddyizm.tempus.interfaces.ClickCallback;
+import com.eddyizm.tempus.lidarr.LidarrSearchSection;
 import com.eddyizm.tempus.service.MediaManager;
 import com.eddyizm.tempus.service.MediaService;
 import com.eddyizm.tempus.subsonic.models.Playlist;
@@ -54,6 +55,7 @@ public class SearchFragment extends Fragment implements ClickCallback {
     private AlbumAdapter albumAdapter;
     private SongHorizontalAdapter songHorizontalAdapter;
     private PlaylistHorizontalAdapter playlistHorizontalAdapter;
+    private LidarrSearchSection lidarrSection;
 
     private ListenableFuture<MediaBrowser> mediaBrowserListenableFuture;
 
@@ -136,6 +138,8 @@ public class SearchFragment extends Fragment implements ClickCallback {
 
         playlistHorizontalAdapter = new PlaylistHorizontalAdapter(this);
         bind.allsongsview.setAdapter(playlistHorizontalAdapter);
+
+        lidarrSection = new LidarrSearchSection(this, bind.searchLidarrSector, bind.searchResultLidarrRecyclerView, bind.emptyResponseContainer);
     }
 
     private void initSearchView() {
@@ -244,6 +248,7 @@ public class SearchFragment extends Fragment implements ClickCallback {
         }
     }
     private void performSearch(String query) {
+        lidarrSection.search(query);
         searchViewModel.search3(this, query).observe(getViewLifecycleOwner(), result -> {
             int sectionsThatMatchedTheQuery = 0;
             if (bind != null) {
@@ -279,6 +284,7 @@ public class SearchFragment extends Fragment implements ClickCallback {
                 } else {
                     bind.emptyResponseContainer.setVisibility(View.GONE);
                 }
+                lidarrSection.setLibrary(result);
             }
         });
 
